@@ -1,18 +1,32 @@
-from sentence_transformers import SentenceTransformer
+import time
 import numpy as np
+import chromadb
 
-model = SentenceTransformer("BAAI/bge-small-zh-v1.5")
+rng = np.random.default_rng(0)
+D = 128
+qv = rng.random(D).astype("float32")
 
-sentences = [
-    "我咳嗽三天了",
-    "咳了三天，还伴有低烧",
-    "咳嗽老不好怎么办",
-    "今天股市大涨",
-    "布洛芬一天吃几次",
-]
+client = chromadb.EphemeralClient()
 
-embs = model.encode(sentences)
+print(f"{'条数':>8} | {'numpy 暴力':>12} | {'chroma HNSW':>12}")
+for n in [1000, 10000, 50000]:
+    embs = rng.random((n, D)).astype("float32")
 
-for s, e in zip(sentences, embs):
-    sim = float(np.dot(e, embs[0]))
-    print(f"{sim:.3f}  {s}")
+    embs @ qv
+    t0 = time.perf_counter()
+    for _ in range(5):
+        _ = embs @ qv
+    t_np = (time.perf_counter() - t0) / 5
+
+    col = client.get_or_create_collection(f"bench{n}")
+    for s in range(0, n, 5000):
+        e = min(s + 5000, n)
+        col.add(ids=[f"i{i}" for i in range(s, e)], embeddings=embs[s:e].tolist())
+    q = qv.tolist()
+    col.query(query_embeddings=[q], n_results=3)
+    t0 = time.perf_counter()
+    for _ in range(5):
+        col.query(query_embeddings=[q], n_results=3)
+    t_ch = (time.perf_counter() - t0) / 5
+
+    print(f"{n:>8} | {t_np:>10.5f}s | {t_ch:>10.5f}s")

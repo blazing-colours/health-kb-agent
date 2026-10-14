@@ -25,7 +25,7 @@ if not api_key:
 
 # DeepSeek 完全兼容 OpenAI 协议，所以直接复用 openai 的 SDK，只换 base_url。
 # 面试点：这就是"多模型适配"的最基本形态 —— 协议兼容时，换 base_url + model 名即可。
-client = OpenAI(api_key=api_key, base_url="https://api.deepseek.com")
+client = OpenAI(api_key=api_key, base_url="https://api.deepseek.com")  
 
 MODEL = "deepseek-chat"
 

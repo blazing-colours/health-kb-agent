@@ -1,3 +1,5 @@
+#路径对象初使用
+
 from pathlib import Path
 
 DATA_DIR = Path("data")      #目的是造出来一个指向对象文件夹的 路径对象

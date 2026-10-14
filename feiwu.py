@@ -9,3 +9,5 @@ for x in d:              # 只准备了一个位置
 
 for k, v in d.items():   # 这次是两个位置
     print(k, "=", v)
+
+
