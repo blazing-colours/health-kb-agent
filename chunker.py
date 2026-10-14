@@ -1,3 +1,5 @@
+#chunk切分的初版 更完整的再pipline
+
 from pathlib import Path
 
 def chunk_by_heading(text:str) -> list[str]:
