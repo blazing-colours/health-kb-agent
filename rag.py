@@ -5,8 +5,8 @@ from providers import DeepSeekProvider,ZhipuProvider,LLMClient
 from sentence_transformers import SentenceTransformer
 import chromadb
 llm = LLMClient([
-    DeepSeekProvider(api_key=os.getenv("DEEPSEEK_API_KEY"),model = "deepseek-chat"),
-    ZhipuProvider(api_key=os.getenv("ZHIPU_API_KEY"),model = "glm-4.7-flash")
+    DeepSeekProvider(api_key=os.getenv("DEEPSEEK_API_KEY"),model = os.getenv("deepseek_model")),
+    ZhipuProvider(api_key=os.getenv("ZHIPU_API_KEY"),model = os.getenv("zhipu_model"))
 ])
 
 
@@ -33,7 +33,7 @@ def retrieve(query:str , k:int = 3) -> list[dict]:         #创建 检索 函数
 def build_context(hits:list[dict]) -> str:      #将检索后的结果编辑成 prompts
     parts = []
     for i,h in enumerate(hits,1):
-        parts.append(f"[{i}] 来源:{h['source']}·{h['heading']}\n{h['text']}")
+        parts.append(f"[{i}] 来源:{h['source']}·{h['heading']}\n{h['text']}")  #因为这段文字要进prompt在其中{}会被视为“洞”,所以用[]包裹住i
     return "\n\n".join(parts)        #split是把字符串拆成列表，join是把列表拼凑成字符串
 
 
@@ -42,7 +42,7 @@ def answer(question: str,k: int = 3)  -> str:
     context = build_context(hits)
 
     reply = llm.chat([
-        {"role": "system","content":prompts.SYSTEM_RAG.format(context = context)},
+        {"role": "system","content":prompts.SYSTEM_RAG_V2.format(context = context)},
         {"role": "user", "content": question}
     ])
 
@@ -54,6 +54,6 @@ def answer(question: str,k: int = 3)  -> str:
 
 
 if __name__=="__main__":
-    answer("布洛芬一天吃几次",3)
+    answer("怎么区分感冒和发烧",3)
     print("="*60)
-    answer("吃坏肚子拉了两天怎么办")
+    answer("我熬夜两天感觉心脏疼是不是要猝死了")
