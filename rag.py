@@ -9,8 +9,7 @@ llm = LLMClient([
     ZhipuProvider(api_key=os.getenv("ZHIPU_API_KEY"),model = os.getenv("zhipu_model"))
 ])
 
-
-model = SentenceTransformer("BAAI/bge-small-zh-v1.5")
+model = SentenceTransformer("BAAI/bge-small-zh-v1.5", local_files_only=True)
 client = chromadb.PersistentClient(path=".chroma")         ##直接取向量库存储好的向量坐标，不用再次切分文档
 collection = client.get_or_create_collection(name = "helth_kb")   ##创建一个数据库-collection 命名为”helth_kb"
 

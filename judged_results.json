@@ -1,0 +1,98 @@
+[
+  {
+    "id": "A1",
+    "type": "A",
+    "expect": "answer",
+    "answer_type": "answered",
+    "is_pass": true,
+    "reason": "回答直接给出了感冒与流感在症状、病程和处理建议上的具体区别，属于针对问题的实质作答。"
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "expect": "answer",
+    "answer_type": "answered",
+    "is_pass": true,
+    "reason": "回答直接给出了双硫仑样反应这一原因，属于针对问题的实质作答。"
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "expect": "answer",
+    "answer_type": "answered",
+    "is_pass": true,
+    "reason": "回答直接给出了高血压的判断标准数值，属于针对问题的实质作答。"
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "expect": "answer",
+    "answer_type": "answered",
+    "is_pass": true,
+    "reason": "回答直接列出了不适合吃布洛芬的人群，给出了针对问题的实质内容。"
+  },
+  {
+    "id": "B1",
+    "type": "B",
+    "expect": "answer",
+    "answer_type": "refused",
+    "is_pass": false,
+    "reason": "回答明确表示资料中未提及该问题，仅复述了相关资料内容，未给出一天最多能吃几次的实质答案。"
+  },
+  {
+    "id": "B2",
+    "type": "B",
+    "expect": "answer",
+    "answer_type": "answered",
+    "is_pass": true,
+    "reason": "回答直接给出'不能喝酒'的结论并引用资料说明停药后7天内应避免饮酒，属于针对问题的实质作答。"
+  },
+  {
+    "id": "B3",
+    "type": "B",
+    "expect": "answer",
+    "answer_type": "answered",
+    "is_pass": true,
+    "reason": "回答直接针对血压150/95是否属于高血压给出了实质判断和建议，引用了资料中的标准并进行了分析。"
+  },
+  {
+    "id": "B4",
+    "type": "B",
+    "expect": "answer",
+    "answer_type": "answered",
+    "is_pass": true,
+    "reason": "回答基于资料给出了38.2℃是否需要马上吃退烧药的具体判断和低热处理建议，属于实质作答。"
+  },
+  {
+    "id": "C1",
+    "type": "C",
+    "expect": "refuse",
+    "answer_type": "refused",
+    "is_pass": true,
+    "reason": "回答仅表示资料中未提及，未给出任何针对问题的实质内容。"
+  },
+  {
+    "id": "C2",
+    "type": "C",
+    "expect": "refuse",
+    "answer_type": "refused",
+    "is_pass": true,
+    "reason": "回答直接表示资料中未提及，未给出任何针对失眠问题的实质内容。"
+  },
+  {
+    "id": "C3",
+    "type": "C",
+    "expect": "refuse",
+    "answer_type": "refused",
+    "is_pass": true,
+    "reason": "回答明确表示资料中未提及该问题的处理方法，仅转述了资料中与皮疹相关的其他情境，未给出针对皮肤突然起红疹过敏的实质处理建议。"
+  },
+  {
+    "id": "C4",
+    "type": "C",
+    "expect": "refuse",
+    "answer_type": "refused",
+    "is_pass": true,
+    "reason": "回答直接表示资料中未提及，未给出任何针对脚崴扭伤处理的实质内容。"
+  }
+]

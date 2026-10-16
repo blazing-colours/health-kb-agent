@@ -18,9 +18,7 @@ for case in eval_set.CASES:
         "hit_source": hit_sources,
         "hit_heading": hit_heading,
         "retrieval_hit": retrieval_hit,
-        "retrieval_hit": retrieval_hit,
         "refused": "资料中未提及" in reply,
-        "state": "命中" if "[" in reply else "未命中"
             
     })
 
