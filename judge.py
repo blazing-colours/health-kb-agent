@@ -2,7 +2,7 @@ import json
 import prompts
 import rag
 import eval_set
-
+import human_label
 
 from schemas import JudgeResult
 from rag import llm
@@ -17,14 +17,12 @@ def judge_one(question:str, context:str, reply:str) -> JudgeResult:
     return JudgeResult.model_validate_json(raw)
 
 def main():
-    with open("eval_results.json",encoding="utf_8") as f :
+    with open("eval_results.json",encoding="utf_8") as f :     #with oprn 打开 ("文件对象"，w/r指令，格式)
         results = json.load(f)
-    by_id = {r["id"]: r for r in results}
-
+    by_id = {r["id"]: r for r in results}              #转化为字典 {"id_1":{other},"id_2":{other_2}...} 即 key=id : value=整条记录
     judged = []
-    
     for case in eval_set.CASES :
-        record = by_id[case["id"]]
+        record = by_id[case["id"]]          #case["id"]拿到 CASES 列表内循环到当前的 字典内的 id ,再拿这个id去by_id字典内查询（数据源是faith.json），取出faith.json内同id对应的内容
         hits = rag.retrieve(case["question"],3)
         context = rag.build_context(hits)
         r = judge_one(case["question"],context,record["reply"])
@@ -35,7 +33,7 @@ def main():
         })
   
     with open("judged_results.json","w",encoding="utf-8") as f:
-        json.dump(judged,f,ensure_ascii = False, indent =2)
+        json.dump(judged,f,ensure_ascii = False, indent =2)           #写回文件，覆盖更新
         print (f"完成{len(judged)} 条 -> judged_results.json")
     agree = 0
     for j in judged:

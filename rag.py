@@ -11,7 +11,7 @@ llm = LLMClient([
 
 model = SentenceTransformer("BAAI/bge-small-zh-v1.5", local_files_only=True)
 client = chromadb.PersistentClient(path=".chroma")         ##直接取向量库存储好的向量坐标，不用再次切分文档
-collection = client.get_or_create_collection(name = "helth_kb")   ##创建一个数据库-collection 命名为”helth_kb"
+collection = client.get_or_create_collection(name = "health_kb")   ##创建一个数据库-collection 命名为”helth_kb"
 
 def retrieve(query:str , k:int = 3) -> list[dict]:         #创建 检索 函数，传入参数为 问题和取前几名
     qv = model.encode(query).tolist()                     #将问题向量化 存入变量 qv

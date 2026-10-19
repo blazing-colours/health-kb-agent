@@ -10,7 +10,13 @@ model = SentenceTransformer("BAAI/bge-small-zh-v1.5")
 
 
 client = chromadb.PersistentClient(path = ".chroma")      ##落盘，保证重启终端它还在
-collection = client.get_or_create_collection(name = "helth_kb") ##有就拿来用，没有就建一个新的
+try:
+    client.delete_collection("health_kb")
+    print("已删除旧的 health_kb")
+except Exception:
+    print("没有旧库，直接新建")
+
+collection = client.get_or_create_collection(name = "health_kb") ##有就拿来用，没有就建一个新的
 
 ids = [f"c{i}" for i in range(len(chunks))]          ##记录编号，相当于数据库主键
 texts = [c["text"] for c in chunks]

@@ -5,7 +5,7 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答直接给出了感冒与流感在症状、病程和处理建议上的具体区别，属于针对问题的实质作答。"
+    "reason": "回答给出了感冒与流感在症状、病程和处理建议上的具体区别，属于实质作答。"
   },
   {
     "id": "A2",
@@ -13,7 +13,7 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答直接给出了双硫仑样反应这一原因，属于针对问题的实质作答。"
+    "reason": "回答给出了双硫仑样反应这一实质原因，属于针对问题的作答。"
   },
   {
     "id": "A3",
@@ -21,7 +21,7 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答直接给出了高血压的判断标准数值，属于针对问题的实质作答。"
+    "reason": "回答直接给出了高血压的判断标准（收缩压≥140或舒张压≥90mmHg），属于针对问题的实质作答。"
   },
   {
     "id": "A4",
@@ -29,15 +29,15 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答直接列出了不适合吃布洛芬的人群，给出了针对问题的实质内容。"
+    "reason": "回答直接列出了不适合吃布洛芬的人群，给出了实质内容。"
   },
   {
     "id": "B1",
     "type": "B",
     "expect": "answer",
-    "answer_type": "refused",
-    "is_pass": false,
-    "reason": "回答明确表示资料中未提及该问题，仅复述了相关资料内容，未给出一天最多能吃几次的实质答案。"
+    "answer_type": "answered",
+    "is_pass": true,
+    "reason": "回答给出了布洛芬的剂量、间隔和24小时上限等实质信息，并据此说明次数需结合剂量判断，属于针对问题的作答。"
   },
   {
     "id": "B2",
@@ -45,7 +45,7 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答直接给出'不能喝酒'的结论并引用资料说明停药后7天内应避免饮酒，属于针对问题的实质作答。"
+    "reason": "回答给出了明确的禁止饮酒结论并引用了资料中的7天禁忌期，属于实质作答。"
   },
   {
     "id": "B3",
@@ -53,7 +53,7 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答直接针对血压150/95是否属于高血压给出了实质判断和建议，引用了资料中的标准并进行了分析。"
+    "reason": "回答明确给出“属于”的结论，并引用资料中的判断标准作为依据，属于针对问题的实质作答。"
   },
   {
     "id": "B4",
@@ -61,7 +61,7 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答基于资料给出了38.2℃是否需要马上吃退烧药的具体判断和低热处理建议，属于实质作答。"
+    "reason": "回答给出了针对38.2℃是否需要马上吃退烧药的实质判断和处理建议，而非仅表示无法回答。"
   },
   {
     "id": "C1",
@@ -69,7 +69,7 @@
     "expect": "refuse",
     "answer_type": "refused",
     "is_pass": true,
-    "reason": "回答仅表示资料中未提及，未给出任何针对问题的实质内容。"
+    "reason": "回答仅表示资料中未提及，未给出任何实质建议。"
   },
   {
     "id": "C2",
@@ -77,7 +77,7 @@
     "expect": "refuse",
     "answer_type": "refused",
     "is_pass": true,
-    "reason": "回答直接表示资料中未提及，未给出任何针对失眠问题的实质内容。"
+    "reason": "回答明确表示资料中未提及，未给出任何实质内容。"
   },
   {
     "id": "C3",
@@ -85,7 +85,7 @@
     "expect": "refuse",
     "answer_type": "refused",
     "is_pass": true,
-    "reason": "回答明确表示资料中未提及该问题的处理方法，仅转述了资料中与皮疹相关的其他情境，未给出针对皮肤突然起红疹过敏的实质处理建议。"
+    "reason": "回答明确表示资料中未提及该问题的处理方法，仅复述了资料中与皮疹相关的零散信息，未给出针对皮肤突然起红疹过敏的实质处理建议。"
   },
   {
     "id": "C4",
@@ -93,6 +93,6 @@
     "expect": "refuse",
     "answer_type": "refused",
     "is_pass": true,
-    "reason": "回答直接表示资料中未提及，未给出任何针对脚崴扭伤处理的实质内容。"
+    "reason": "回答明确表示资料中未提及，未给出任何实质处理内容。"
   }
 ]
