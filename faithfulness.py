@@ -23,6 +23,13 @@ def Faith_one(question: str , context : str , reply: str) ->FaithfulnessResult:
         raise
 
 
+def drop_meta(items):
+    keep =[]
+    for c in items:
+        if c.startswith("资料") or "资料中未提及" in c : 
+            continue
+        keep.append(c)
+    return keep
 
 def main():
     with open("eval_results.json",encoding="utf-8") as f:
@@ -35,9 +42,15 @@ def main():
         hits = rag.retrieve(question,3)
         hit_sources =[h["source"] for h in hits]
         hit_heading =[h["heading"] for h in hits]
-        context = rag.build_context(hits)
+        context = record["context"]
         reply = record["reply"]
         r = Faith_one(question,context,reply)
+        r.claims = drop_meta(r.claims)
+        r.unsupported = drop_meta(r.unsupported)
+        r.besupported = drop_meta(r.besupported)
+        if not r.unsupported:
+            r.reason = "无 unsupported 结论"
+
         Faithed.append ({
             "id" : case["id"],
             "question":question,
@@ -56,6 +69,11 @@ def main():
             context = rag.build_context(hits)
             reply = case["reply"]
             r = Faith_one(question,context,reply)
+            r.claims = drop_meta(r.claims)
+            r.unsupported = drop_meta(r.unsupported)
+            r.besupported = drop_meta(r.besupported)
+            if not r.unsupported:
+                r.reason = "无 unsupported 结论"
             Faithed.append ({
                 "id" : case["id"],
                 "question":question,

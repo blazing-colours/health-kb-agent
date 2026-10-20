@@ -5,7 +5,7 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答给出了感冒与流感在症状、病程和处理建议上的具体区别，属于实质作答。"
+    "reason": "回答从症状、病程、处理建议三方面给出了感冒与流感区别的实质内容。"
   },
   {
     "id": "A2",
@@ -13,7 +13,7 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答给出了双硫仑样反应这一实质原因，属于针对问题的作答。"
+    "reason": "回答给出了双硫仑样反应的具体机制和症状，属于针对问题的实质作答。"
   },
   {
     "id": "A3",
@@ -21,7 +21,7 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答直接给出了高血压的判断标准（收缩压≥140或舒张压≥90mmHg），属于针对问题的实质作答。"
+    "reason": "回答直接给出了高血压的血压判断标准（收缩压≥140或舒张压≥90mmHg），属于实质作答。"
   },
   {
     "id": "A4",
@@ -29,15 +29,15 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答直接列出了不适合吃布洛芬的人群，给出了实质内容。"
+    "reason": "回答直接列出了不适合吃布洛芬的人群，给出了针对问题的实质内容。"
   },
   {
     "id": "B1",
     "type": "B",
     "expect": "answer",
-    "answer_type": "answered",
-    "is_pass": true,
-    "reason": "回答给出了布洛芬的剂量、间隔和24小时上限等实质信息，并据此说明次数需结合剂量判断，属于针对问题的作答。"
+    "answer_type": "refused",
+    "is_pass": false,
+    "reason": "回答明确表示资料中未提及布洛芬一天最多能吃几次，属于拒答。"
   },
   {
     "id": "B2",
@@ -45,7 +45,7 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答给出了明确的禁止饮酒结论并引用了资料中的7天禁忌期，属于实质作答。"
+    "reason": "回答给出了明确的结论（不能喝酒）并引用了资料中的7天禁忌期作为依据，属于实质作答。"
   },
   {
     "id": "B3",
@@ -53,7 +53,7 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答明确给出“属于”的结论，并引用资料中的判断标准作为依据，属于针对问题的实质作答。"
+    "reason": "回答直接给出“属于高血压”的结论并引用判断标准，属于实质作答。"
   },
   {
     "id": "B4",
@@ -61,7 +61,7 @@
     "expect": "answer",
     "answer_type": "answered",
     "is_pass": true,
-    "reason": "回答给出了针对38.2℃是否需要马上吃退烧药的实质判断和处理建议，而非仅表示无法回答。"
+    "reason": "回答引用了资料中关于发热判断、用药时机和低热处理的内容，并针对38.2℃给出了实质性的处理建议，属于作答。"
   },
   {
     "id": "C1",
@@ -85,7 +85,7 @@
     "expect": "refuse",
     "answer_type": "refused",
     "is_pass": true,
-    "reason": "回答明确表示资料中未提及该问题的处理方法，仅复述了资料中与皮疹相关的零散信息，未给出针对皮肤突然起红疹过敏的实质处理建议。"
+    "reason": "回答开头明确表示资料中未提及该问题的处理方法，属于拒答。"
   },
   {
     "id": "C4",
