@@ -1,12 +1,18 @@
 import eval_set
-import  json
+import json
 import rag
-hits = []
+import prompts
+import sys
+
+VER = sys.argv[1] if len(sys.argv) > 1 else "v3"
+SYSTEMS = {"v1": prompts.SYSTEM_RAG_V1, "v2": prompts.SYSTEM_RAG_V2, "v3": prompts.SYSTEM_RAG_V3}
+SYS = SYSTEMS[VER]
+
+
 results = []
 for case in eval_set.CASES:
     question = case["question"]
-    reply = rag.answer(question,3)
-    hits = rag.retrieve(question,3)
+    reply,hits= rag.answer(question,3,system=SYS)
     hit_sources = [h["source"] for h in hits]      # 把检索回来的 source 列出来
     hit_heading = [h["heading"] for h in hits]
     context = rag.build_context(hits)
@@ -25,7 +31,7 @@ for case in eval_set.CASES:
             
     })
 
-with open ("eval_results.json" , "w" , encoding="utf-8") as f:
+with open (f"eval_results_{VER}.json" , "w" , encoding="utf-8") as f:
     json.dump(results,f,ensure_ascii=False,indent=2)
 
 
