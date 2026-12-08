@@ -1,0 +1,32 @@
+# Python 3.13
+# 装之前先单独装 CPU 版 torch，否则 sentence-transformers 会把 CUDA 版拖进来（多 3GB 且本机无 GPU）
+#   pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu
+
+# --- Web 服务 ---
+fastapi==0.161.1
+uvicorn[standard]==0.54.0
+
+# --- 模型与检索 ---
+sentence-transformers==6.1.0
+transformers==5.19.0
+chromadb==1.5.9
+numpy==2.5.4
+
+# --- 模型调用 ---
+openai==3.26.1
+pydantic==2.14.0
+
+# --- LangChain / LangGraph（Agent 链路）---
+langchain==1.4.7
+langchain-core==1.7.0
+langchain-openai==1.7.2
+langgraph==1.2.17
+
+# --- 文档处理 ---
+pypdf==6.21.2
+
+# --- 工具 ---
+python-dotenv==1.2.4
+httpx==0.28.1
+jieba==0.42.1
+rank-bm25==0.2.2
